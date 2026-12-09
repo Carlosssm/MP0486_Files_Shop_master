@@ -93,10 +93,31 @@ try (Statement st = connection.createStatement();
     return inventory;
 }
 
-	@Override
-	public boolean writeInventory(ArrayList<Product> inventory) {
-		// TODO Auto-generated method stub
-		return false;
-	}
+@Override
+public boolean writeInventory(ArrayList<Product> inventory) {
+    String query = "INSERT INTO historical_inventory "
+            + "(id_product, name, wholesalePrice, available, stock) "
+            + "VALUES (?, ?, ?, ?, ?)";
+
+    try (PreparedStatement ps = connection.prepareStatement(query)) {
+
+        for (Product product : inventory) {
+            ps.setInt(1, product.getId());
+            ps.setString(2, product.getName());
+            ps.setDouble(3, product.getWholesalerPrice().getValue());
+            ps.setBoolean(4, product.isAvailable());
+            ps.setInt(5, product.getStock());
+
+            ps.addBatch();
+        }
+
+        ps.executeBatch();
+        return true;
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return false;
+    }
+}
 
 }
