@@ -139,6 +139,11 @@ public class DaoImplFile implements Dao{
 		// Sin implementar
 	}
 
+		@Override
+	public void deleteProduct(int productId) {
+		// Sin implementar
+	}
+
 }
 	
 

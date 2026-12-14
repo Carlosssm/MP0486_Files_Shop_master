@@ -155,4 +155,16 @@ public void updateProduct(Product product) {
     }
 }
 
+@Override
+public void deleteProduct(int productId) {
+    String query = "DELETE FROM inventory WHERE id = ?";
+
+    try (PreparedStatement ps = connection.prepareStatement(query)) {
+        ps.setInt(1, productId);
+        ps.executeUpdate();
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+}
+
 }

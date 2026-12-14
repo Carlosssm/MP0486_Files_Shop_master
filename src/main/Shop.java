@@ -508,6 +508,10 @@ private DaoImplJDBC dao = new DaoImplJDBC();
     dao.updateProduct(product);
 	}
 	
+	public void deleteProduct(Product product) {
+    dao.deleteProduct(product.getId());
+    inventory.remove(product);
+	}
 	
 
 	/**
