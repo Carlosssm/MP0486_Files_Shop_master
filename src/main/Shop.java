@@ -502,7 +502,11 @@ private DaoImplJDBC dao = new DaoImplJDBC();
     inventory.add(product);
     dao.addProduct(product);
     numberProducts++;
-}
+	}
+
+	public void updateProduct(Product product) {
+    dao.updateProduct(product);
+	}
 	
 	
 

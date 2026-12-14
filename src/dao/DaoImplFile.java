@@ -128,10 +128,17 @@ public class DaoImplFile implements Dao{
 	    }
 	}
 
+		@Override
+	public void addProduct(Product product) {
+		// Sin implementar
+	}
+
+
 	@Override
-public void addProduct(Product product) {
-    // Sin implementar
-}
+	public void updateProduct(Product product) {
+		// Sin implementar
+	}
+
 }
 	
 

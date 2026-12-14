@@ -16,8 +16,8 @@ import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import main.Shop;
-import model.Product;
 import model.Amount;
+import model.Product;
 import utils.Constants;
 
 public class ProductView extends JDialog implements ActionListener{
@@ -182,6 +182,7 @@ public class ProductView extends JDialog implements ActionListener{
 					
 				} else {					
 					product.setStock(product.getStock() + Integer.parseInt(textFieldStock.getText()));
+					shop.updateProduct(product);
 					JOptionPane.showMessageDialog(null, "Stock actualizado ", "Information",
 							JOptionPane.INFORMATION_MESSAGE);
 					// release current screen

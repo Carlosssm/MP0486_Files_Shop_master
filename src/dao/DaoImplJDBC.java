@@ -139,4 +139,20 @@ public void addProduct(Product product) {
     }
 }
 
+@Override
+public void updateProduct(Product product) {
+    String query = "UPDATE inventory SET stock = ?, available = ? WHERE id = ?";
+
+    try (PreparedStatement ps = connection.prepareStatement(query)) {
+        ps.setInt(1, product.getStock());
+        ps.setBoolean(2, product.isAvailable());
+        ps.setInt(3, product.getId());
+
+        ps.executeUpdate();
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+}
+
 }
