@@ -120,4 +120,23 @@ public boolean writeInventory(ArrayList<Product> inventory) {
     }
 }
 
+@Override
+public void addProduct(Product product) {
+	System.out.println("Conexión: " + connection);
+    String query = "INSERT INTO inventory (name, wholesalePrice, available, stock) "
+            + "VALUES (?, ?, ?, ?)";
+
+    try (PreparedStatement ps = connection.prepareStatement(query)) {
+        ps.setString(1, product.getName());
+        ps.setDouble(2, product.getWholesalerPrice().getValue());
+        ps.setBoolean(3, product.isAvailable());
+        ps.setInt(4, product.getStock());
+
+        ps.executeUpdate();
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+}
+
 }

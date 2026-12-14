@@ -495,13 +495,14 @@ private DaoImplJDBC dao = new DaoImplJDBC();
 	 * @param product
 	 */
 	public void addProduct(Product product) {
-		if (isInventoryFull()) {
-			System.out.println("No se pueden añadir más productos, se ha alcanzado el máximo de " + inventory.size());
-			return;
-		}
-		inventory.add(product);
-		numberProducts++;
-	}
+    if (isInventoryFull()) {
+        System.out.println("No se pueden añadir más productos, se ha alcanzado el máximo de " + inventory.size());
+        return;
+    }
+    inventory.add(product);
+    dao.addProduct(product);
+    numberProducts++;
+}
 	
 	
 

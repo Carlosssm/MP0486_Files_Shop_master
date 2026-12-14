@@ -127,6 +127,11 @@ public class DaoImplFile implements Dao{
 	        return false;
 	    }
 	}
+
+	@Override
+public void addProduct(Product product) {
+    // Sin implementar
+}
 }
 	
 
